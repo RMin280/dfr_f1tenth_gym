@@ -64,6 +64,7 @@ from f1tenth_gym.envs.lidar import LiDARConfig
 from f1tenth_gym.envs.observation import ObservationType
 from f1tenth_gym.envs.reset import ResetStrategy
 from f1tenth_gym.envs.track import Track, Raceline
+import os
 
 
 def _resolve_yaml_path(base_path: pathlib.Path) -> pathlib.Path:

@@ -1,4 +1,4 @@
-from setuptools import setup
+from setuptools import setup, find_packages
 import os
 from glob import glob
 
@@ -7,6 +7,7 @@ package_name = 'f1tenth_gym_ros'
 setup(
     name=package_name,
     version='0.0.0',
+    #packages=find_packages(),
     packages=[package_name],
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -26,10 +27,13 @@ setup(
     maintainer_email='billyzheng.bz@gmail.com',
     description='Bridge for using f1tenth_gym in ROS2',
     license='MIT',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'gym_bridge = f1tenth_gym_ros.gym_bridge:main'
+            'gym_bridge = f1tenth_gym_ros.gym_bridge:main',
+            'driver = f1tenth_gym_ros.driver:main',
+            'pid_driver = f1tenth_gym_ros.pid_driver:main',
+            'pp_driver = f1tenth_gym_ros.pp_driver:main',
+            'gap_driver = f1tenth_gym_ros.gap_driver:main',
         ],
     },
 )

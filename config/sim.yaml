@@ -48,7 +48,7 @@ bridge:
     scan_angle_max: 135.0 # 135°
 
     # map parameters
-    map_path: 'maps/levine'
+    map_path: 'maps/IV_2026_SIM'
     map_img_ext: '.png'
 
     # car parameters and scale
@@ -57,17 +57,17 @@ bridge:
     scale: 1.0
 
     # number of agents, currently only supports 1 or 2
-    num_agent: 1
+    num_agent: 2
 
     # ego starting pose on map
     sx: 0.0
-    sy: 0.0
-    stheta: 0.0
+    sy: 2.0
+    stheta: -0.9
 
     # opp starting pose on map
-    sx1: 2.0
-    sy1: 0.5
-    stheta1: 0.0
+    sx1: 0.0
+    sy1: 0.0
+    stheta1: -0.9
 
     # teleop
     kb_teleop: True
@@ -84,6 +84,6 @@ bridge:
 foxglove:
   ros__parameters:
     # Automatically open Foxglove when the launch file starts.
-    open_foxglove: True
+    open_foxglove: False
     # Where to open Foxglove. Valid values: 'browser' or 'studio'.
     target: 'browser'

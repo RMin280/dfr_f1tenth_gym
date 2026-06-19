@@ -44,20 +44,17 @@ RUN mkdir -p /sim_ws/src/f1tenth_gym_ros
 COPY . /sim_ws/src/f1tenth_gym_ros
 
 RUN python3 -m venv --system-site-packages /sim_ws/.venv && \
-    source /sim_ws/.venv/bin/activate && \
-    pip install -U pip && \
-    pip install -e /sim_ws/src/f1tenth_gym_ros/f1tenth_gym
+    source /sim_ws/.venv/bin/activate 
+RUN pip install -U pip && \
+    pip install -e /sim_ws/src/f1tenth_gym_ros/f1tenth_gym 
+RUN pip install torch numpy genesis-world
 
 ENV VIRTUAL_ENV=/sim_ws/.venv
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
-RUN source /opt/ros/humble/setup.bash && \
+RUN source /opt/ros/humble/setup.sh && \
     apt-get update && \
-    if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then \
-        rosdep init; \
-    fi && \
     rosdep update && \
-    rosdep install -i --from-paths /sim_ws/src --rosdistro humble -y && \
-    colcon build --symlink-install
+    rosdep install -i --from-paths /sim_ws/src --rosdistro humble -y
 
 ENTRYPOINT ["/bin/bash"]

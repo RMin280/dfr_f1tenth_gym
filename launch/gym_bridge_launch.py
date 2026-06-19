@@ -87,6 +87,14 @@ def generate_launch_description():
             'use_sim_time_bridge': use_sim_time, # Whether to internally use and publish sim time
             }], 
     )
+
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz',
+        arguments=['-d', os.path.join(get_package_share_directory('f1tenth_gym_ros'), 'config/rviz', 'gym_bridge.rviz')]
+    )
+
     foxglove_host = LaunchConfiguration('foxglove_host')
     foxglove_port = LaunchConfiguration('foxglove_port')
     foxglove_app_url = LaunchConfiguration('foxglove_app_url')
@@ -213,6 +221,43 @@ def generate_launch_description():
         remappings=[('/robot_description', 'opp_robot_description')]
     )
 
+    driver_node = Node(
+        package='f1tenth_gym_ros',
+        executable='driver',
+        name='driver_node',
+    )
+
+    pid_node = Node(
+        package='f1tenth_gym_ros',
+        executable='pid_driver',
+        name='pid_driver_node',
+    )
+
+    pp_node = Node(
+        package='f1tenth_gym_ros',
+        executable='pp_driver',
+        name='pure_pursuit_node',
+    )
+
+    gap_node = Node(
+        package='f1tenth_gym_ros',
+        executable='gap_driver',
+        name='gap_node',
+    )
+
+    opp_gap_node = Node(
+        package='f1tenth_gym_ros',
+        executable='gap_driver',
+        name='gap_node',
+        parameters=[
+            {'robot_namespace': '/opp_racecar'},
+            {'drive_topic': '/opp_drive'},
+            {'odom_topic': '/odom'},
+            {'scan_topic': '/opp_scan'},
+            {'velocity': 2.0},
+        ],
+    )
+
     # finalize
     ld.add_action(
         DeclareLaunchArgument(
@@ -275,11 +320,18 @@ def generate_launch_description():
     ld.add_action(nav_lifecycle_node)
     ld.add_action(map_server_node)
     ld.add_action(ego_robot_publisher)
+    ld.add_action(rviz_node)
+    # ld.add_action(driver_node)
+    # ld.add_action(pid_node)
+    # ld.add_action(pp_node)
+    ld.add_action(gap_node)
+
+    ld.add_action(opp_gap_node)
     if has_opp:
         ld.add_action(opp_robot_publisher)
-    ld.add_action(foxglove_log)
-    ld.add_action(foxglove_ws_log)
-    ld.add_action(foxglove_target_log)
-    ld.add_action(foxglove_layout_log)
+    # ld.add_action(foxglove_log)
+    # ld.add_action(foxglove_ws_log)
+    # ld.add_action(foxglove_target_log)
+    # ld.add_action(foxglove_layout_log)
 
     return ld
